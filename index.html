@@ -20,43 +20,29 @@
     <!-- Main Content -->
     <main class="content">
 
-      <!-- 홈 탭 전용 영역 (퍼스널컬러 선택 + 요즘 뜨는 꿀조합 TOP 3) -->
-      <div id="homeSection">
-        <section class="personal-color-section" id="personalColorSection">
-          <div class="pc-header">
-            <h2>퍼스널컬러 진단 · 12톤 팔레트</h2>
-            <p>나에게 딱 맞는 톤을 선택하고 조합을 확인하세요</p>
-          </div>
+      <!-- 퍼스널컬러 선택 섹션 (홈 탭 전용) -->
+      <section class="personal-color-section" id="personalColorSection">
+        <div class="pc-header">
+          <h2>퍼스널컬러 진단 · 12톤 팔레트</h2>
+          <p>나에게 딱 맞는 톤을 선택하고 조합을 확인하세요</p>
+        </div>
 
-          <!-- 1단계: 4계절 선택 -->
-          <div class="season-group" id="seasonGroup">
-            <button type="button" class="season-btn" data-season="봄">봄</button>
-            <button type="button" class="season-btn" data-season="여름">여름</button>
-            <button type="button" class="season-btn" data-season="가을">가을</button>
-            <button type="button" class="season-btn" data-season="겨울">겨울</button>
-          </div>
+        <!-- 1단계: 4계절 선택 -->
+        <div class="season-group" id="seasonGroup">
+          <button type="button" class="season-btn" data-season="봄">봄</button>
+          <button type="button" class="season-btn" data-season="여름">여름</button>
+          <button type="button" class="season-btn" data-season="가을">가을</button>
+          <button type="button" class="season-btn" data-season="겨울">겨울</button>
+        </div>
 
-          <!-- 2단계: 세부 3톤 선택 -->
-          <div id="subtoneWrapper" class="hidden">
-            <div class="subtone-title">세부 톤 선택</div>
-            <div class="subtone-group" id="subtoneGroup"></div>
+        <!-- 2단계: 세부 3톤 선택 -->
+        <div id="subtoneWrapper" class="hidden">
+          <div class="subtone-title">세부 톤 선택</div>
+          <div class="subtone-group" id="subtoneGroup">
+            <!-- JS에서 동적 생성됩니다 -->
           </div>
-        </section>
-
-        <!-- 요즘 뜨는 꿀조합 TOP 3 섹션 -->
-        <section class="trending-section" id="trendingSection">
-          <div class="trending-header">
-            <div>
-              <span class="trending-badge">HOT PALETTE</span>
-              <h3>요즘 뜨는 꿀조합 TOP 3</h3>
-            </div>
-            <button type="button" class="trending-more-btn" id="trendingMoreBtn">전체보기 &gt;</button>
-          </div>
-          <div class="trending-list" id="trendingList">
-            <!-- JS에서 인기 조합 3개 동적 생성 -->
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <!-- 추천 조합 목록 섹션 (조합 목록 탭 전용) -->
       <section class="result-section hidden" id="resultSection">
@@ -65,6 +51,7 @@
           <h2 class="explore-title">원하는 메이크업 조합을 찾아보세요.</h2>
         </div>
 
+        <!-- 1줄: 12톤 드롭다운 + 브랜드 또는 종류 검색창 -->
         <div class="search-row">
           <select id="toneSelect" class="tone-select" aria-label="퍼스널컬러 톤 선택">
             <option value="ALL">전체 (300)</option>
@@ -89,6 +76,7 @@
           />
         </div>
 
+        <!-- 2줄: 기본 조건 필터 칩 + 더보기(+) + 초기화(↻) -->
         <div class="filter-wrap" id="filterChips">
           <div class="filter-row">
             <div class="filter-chips">
@@ -103,6 +91,7 @@
             </div>
           </div>
 
+          <!-- + 버튼 클릭 시 펼쳐지는 추가 필터 칩 영역 -->
           <div class="extra-filter-chips hidden" id="extraFilterChips">
             <button type="button" class="filter-chip" data-filter="under30k">3만원 이하</button>
             <button type="button" class="filter-chip" data-filter="under50k">5만원 이하</button>
@@ -116,6 +105,7 @@
           </div>
         </div>
 
+        <!-- 3줄: 결과 건수 + 정렬 드롭다운 -->
         <div class="result-bar">
           <span class="result-count" id="resultCountText">총 300개 조합</span>
           <div class="sort-wrap">
@@ -130,12 +120,39 @@
           </div>
         </div>
 
-        <div class="card-list" id="cardList"></div>
+        <!-- 결과 카드 리스트 -->
+        <div class="card-list" id="cardList">
+          <!-- JS에서 동적 생성됩니다 -->
+        </div>
       </section>
 
-      <!-- 마이 파우치 전용 안내 영역 -->
-      <section class="placeholder-section hidden" id="placeholderSection">
-        <p>마이 파우치 기능 준비 중입니다.</p>
+      <!-- 마이 파우치 섹션 (찜 목록 전용) -->
+      <section class="pouch-section hidden" id="pouchSection">
+        <div class="explore-header">
+          <span class="explore-sub">MY POUCH</span>
+          <h2 class="explore-title">내가 찜한 메이크업 파우치</h2>
+        </div>
+
+        <!-- 마이 파우치 내 검색창 -->
+        <div class="search-row">
+          <input
+            type="text"
+            id="pouchSearchInput"
+            class="search-input"
+            placeholder="찜한 조합 · 브랜드 · 톤 검색"
+          />
+          <button type="button" id="pouchSearchClearBtn" class="reset-btn" title="검색어 지우기">↻</button>
+        </div>
+
+        <!-- 마이 파우치 건수 표시 -->
+        <div class="result-bar">
+          <span class="result-count" id="pouchCountText">총 0개 저장됨</span>
+        </div>
+
+        <!-- 찜한 카드 리스트 -->
+        <div class="card-list" id="pouchCardList">
+          <!-- JS에서 동적 생성됩니다 -->
+        </div>
       </section>
 
     </main>

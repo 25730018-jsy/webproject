@@ -22,23 +22,28 @@ const toneEnglishMap = {
   "겨울 딥": "Dark Winter"
 };
 
-// 영문 tone ➔ 한글 톤 이름 역매핑 표
-const englishToneToKorean = Object.fromEntries(
+// 영문 tone ➔ 한글 톤 이름 역매핑 (마이 파우치 검색용)
+const toneKoreanMap = Object.fromEntries(
   Object.entries(toneEnglishMap).map(([ko, en]) => [en, ko])
 );
 
-// 원본 300개 데이터 배열
+// 원본 300개 데이터 배열 (절대 직접 수정하지 않음)
 let allProducts = [];
 
-// 1. 탐색 상태 객체 (state)
+// 찜 목록(마이 파우치) 저장 키 및 상태 Set
+const STORAGE_KEY_POUCH = "palette_my_pouch_ids";
+let likedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_POUCH) || "[]"));
+
+// 탐색 상태 객체 (state)
 const state = {
-  tone: "ALL",
-  keyword: "",
-  filters: new Set(),
-  sort: "recommend"
+  tone: "ALL",          // "ALL" 또는 한글 12톤 ("봄 라이트" ~ "겨울 딥")
+  keyword: "",          // 브랜드명 / 제품명 / 화장품 종류 검색어
+  pouchKeyword: "",     // 마이 파우치 내 검색어
+  filters: new Set(),   // 선택된 조건 필터 키 집합
+  sort: "recommend"     // "recommend" | "sales" | "purchase" | "priceAsc" | "priceDesc"
 };
 
-// 2. 필터 규칙표
+// 필터 규칙표 (FILTER_RULES - 기본 4종 + 추가 9종 = 총 13종)
 const FILTER_RULES = {
   under40k: (item) => Number(item.price) <= 40000,
   lipTint: (item) => /틴트|글로스|립/.test(item.lip || ""),
@@ -55,7 +60,7 @@ const FILTER_RULES = {
   moodMute: (item) => /음영|무드|매트|벨벳|소프트/.test(`${item.title} ${item.lip} ${item.shadow}`)
 };
 
-// 3. 정렬 규칙표
+// 정렬 규칙표 (SORTERS - 원본 배열을 바꾸지 않고 복사본만 정렬)
 const SORTERS = {
   recommend: (a, b) => a._idx - b._idx,
   sales: (a, b) => b._salesScore - a._salesScore,
@@ -64,7 +69,7 @@ const SORTERS = {
   priceDesc: (a, b) => Number(b.price) - Number(a.price)
 };
 
-// 4. 조건 적용 + 정렬 결과 반환 함수
+// 조건 적용 + 정렬 결과 반환 함수 (results)
 function results() {
   const cleanKeyword = state.keyword.trim().toLowerCase();
 
@@ -91,12 +96,24 @@ function results() {
   return [...filtered].sort(sorter);
 }
 
+// 찜하기(마이 파우치) 토글 함수
+function toggleWish(itemId) {
+  if (likedIds.has(itemId)) {
+    likedIds.delete(itemId);
+  } else {
+    likedIds.add(itemId);
+  }
+  localStorage.setItem(STORAGE_KEY_POUCH, JSON.stringify([...likedIds]));
+  renderList();
+  renderPouch();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initLogo();
   initSeasonGroup();
   initSubtoneGroup();
-  initTrendingControls();
   initExploreControls();
+  initPouchControls();
   initNav();
 
   // 300개 json 데이터 로드
@@ -108,21 +125,22 @@ document.addEventListener("DOMContentLoaded", () => {
     .then(data => {
       allProducts = data.map((item, idx) => ({
         ...item,
+        _id: item.id !== undefined ? String(item.id) : `item_${idx}`,
         _idx: idx,
         _salesScore: ((idx * 37 + 19) % 100) + (item.isMockData ? 0 : 25),
         _purchaseCount: ((idx * 53 + 11) % 500) + 120
       }));
-      renderTrendingTop3();
       renderList();
+      renderPouch();
     })
     .catch(error => {
       console.error("데이터 로딩 에러:", error);
-      renderTrendingTop3();
       renderList();
+      renderPouch();
     });
 });
 
-// 브랜드 로고 클릭
+// 브랜드 로고 클릭 (홈으로 이동)
 function initLogo() {
   const logoBtn = document.getElementById("logoBtn");
   if (logoBtn) {
@@ -130,84 +148,7 @@ function initLogo() {
   }
 }
 
-// 요즘 뜨는 꿀조합 TOP 3 렌더링
-function renderTrendingTop3() {
-  const trendingListEl = document.getElementById("trendingList");
-  if (!trendingListEl) return;
-
-  if (allProducts.length === 0) {
-    trendingListEl.innerHTML = `<p style="font-size: 12px; color: #888; text-align: center; padding: 12px 0;">인기 조합을 불러오는 중입니다...</p>`;
-    return;
-  }
-
-  // 구매순 상위 3개 추출
-  const top3 = [...allProducts]
-    .sort((a, b) => b._purchaseCount - a._purchaseCount)
-    .slice(0, 3);
-
-  trendingListEl.innerHTML = top3.map((item, index) => {
-    const rank = index + 1;
-    const koreanTone = englishToneToKorean[item.tone] || item.tone;
-    return `
-      <div class="trending-card" data-tone="${koreanTone}" data-title="${item.title}">
-        <span class="rank-badge rank-${rank}">${rank}</span>
-        <div class="trending-info">
-          <div class="trending-top-row">
-            <span class="trending-title">${item.title}</span>
-            <span class="trending-tone-tag">${koreanTone}</span>
-          </div>
-          <div class="trending-items-text">${item.lip} · ${item.blusher}</div>
-          <div class="trending-bottom-row">
-            <span class="trending-sales">누적 구매 ${item._purchaseCount}건</span>
-            <span class="trending-price">${Number(item.price).toLocaleString()}원</span>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-// 요즘 뜨는 꿀조합 TOP 3 클릭 이벤트
-function initTrendingControls() {
-  const trendingMoreBtn = document.getElementById("trendingMoreBtn");
-  const trendingListEl = document.getElementById("trendingList");
-
-  if (trendingMoreBtn) {
-    trendingMoreBtn.addEventListener("click", () => {
-      resetAllFilters();
-      state.sort = "purchase";
-      const sortSelect = document.getElementById("sortSelect");
-      if (sortSelect) sortSelect.value = "purchase";
-      switchTab("list");
-    });
-  }
-
-  if (trendingListEl) {
-    trendingListEl.addEventListener("click", (e) => {
-      const card = e.target.closest(".trending-card");
-      if (!card) return;
-
-      const selectedTone = card.getAttribute("data-tone") || "ALL";
-      state.tone = selectedTone;
-      state.keyword = "";
-      state.filters.clear();
-      state.sort = "purchase";
-
-      const toneSelect = document.getElementById("toneSelect");
-      const searchInput = document.getElementById("searchInput");
-      const sortSelect = document.getElementById("sortSelect");
-
-      if (toneSelect) toneSelect.value = selectedTone;
-      if (searchInput) searchInput.value = "";
-      if (sortSelect) sortSelect.value = "purchase";
-      document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
-
-      switchTab("list");
-    });
-  }
-}
-
-// 계절 클릭
+// 계절(봄/여름/가을/겨울) 클릭
 function initSeasonGroup() {
   const seasonGroup = document.getElementById("seasonGroup");
   if (!seasonGroup) return;
@@ -224,7 +165,7 @@ function initSeasonGroup() {
   });
 }
 
-// 세부 톤 클릭
+// 세부 톤 클릭 ➔ 즉시 [조합 목록] 탭으로 자동 이동
 function initSubtoneGroup() {
   const subtoneGroup = document.getElementById("subtoneGroup");
   if (!subtoneGroup) return;
@@ -244,7 +185,7 @@ function initSubtoneGroup() {
   });
 }
 
-// 세부 톤 버튼 렌더링
+// 세부 톤 버튼 그려주기
 function renderSubtones(season) {
   const subtoneWrapper = document.getElementById("subtoneWrapper");
   const subtoneGroup = document.getElementById("subtoneGroup");
@@ -259,7 +200,7 @@ function renderSubtones(season) {
     .join("");
 }
 
-// 조합 목록 탭 컨트롤 바인딩
+// 조합 목록 탭 검색·필터·더보기(+)·정렬·초기화 이벤트 바인딩
 function initExploreControls() {
   const toneSelect = document.getElementById("toneSelect");
   const searchInput = document.getElementById("searchInput");
@@ -320,7 +261,28 @@ function initExploreControls() {
   }
 }
 
-// 필터 전체 초기화
+// 마이 파우치 탭 검색 이벤트 바인딩
+function initPouchControls() {
+  const pouchSearchInput = document.getElementById("pouchSearchInput");
+  const pouchSearchClearBtn = document.getElementById("pouchSearchClearBtn");
+
+  if (pouchSearchInput) {
+    pouchSearchInput.addEventListener("input", (e) => {
+      state.pouchKeyword = e.target.value;
+      renderPouch();
+    });
+  }
+
+  if (pouchSearchClearBtn) {
+    pouchSearchClearBtn.addEventListener("click", () => {
+      state.pouchKeyword = "";
+      if (pouchSearchInput) pouchSearchInput.value = "";
+      renderPouch();
+    });
+  }
+}
+
+// 필터 전체 초기화 (↻)
 function resetAllFilters() {
   state.tone = "ALL";
   state.keyword = "";
@@ -339,7 +301,40 @@ function resetAllFilters() {
   renderList();
 }
 
-// 결과 건수 및 카드 목록 렌더링
+// 공통 카드 HTML 생성기 (우측 상단 하트 버튼 포함)
+function createProductCardHTML(item) {
+  const isLiked = likedIds.has(item._id);
+  const koTone = toneKoreanMap[item.tone] || item.tone;
+
+  return `
+    <div class="card" style="padding: 15px; border: 1px solid #e0e0e0; border-radius: 8px; background: #fff;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
+        <div class="card-title" style="font-weight: bold; font-size: 15px; color: #1a1a1a; line-height: 1.35;">${item.title}</div>
+        <div class="card-top-right">
+          <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #f2f2f2; color: #555; font-weight: 600;">${koTone}</span>
+          <button
+            type="button"
+            class="wish-btn ${isLiked ? "liked" : ""}"
+            onclick="toggleWish('${item._id}')"
+            aria-label="마이 파우치에 저장"
+            title="${isLiked ? "찜 해제" : "마이 파우치에 저장"}"
+          >${isLiked ? "♥" : "♡"}</button>
+        </div>
+      </div>
+      <div class="card-items" style="margin-bottom: 10px; display: flex; gap: 5px; flex-wrap: wrap;">
+        <span class="item-badge" style="background: #f5f5f5; padding: 4px 8px; border-radius: 4px; font-size: 12px; color: #444;">립: ${item.lip}</span>
+        <span class="item-badge" style="background: #f5f5f5; padding: 4px 8px; border-radius: 4px; font-size: 12px; color: #444;">블러셔: ${item.blusher}</span>
+        <span class="item-badge" style="background: #f5f5f5; padding: 4px 8px; border-radius: 4px; font-size: 12px; color: #444;">섀도우: ${item.shadow}</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 11px; color: #888;">누적 구매 ${item._purchaseCount}건</span>
+        <span class="card-price" style="font-weight: 800; color: #e91e63; font-size: 15px;">${Number(item.price).toLocaleString()}원</span>
+      </div>
+    </div>
+  `;
+}
+
+// 조합 목록 렌더링 (renderList)
 function renderList() {
   const countEl = document.getElementById("resultCountText");
   const cardListEl = document.getElementById("cardList");
@@ -373,23 +368,53 @@ function renderList() {
     return;
   }
 
-  cardListEl.innerHTML = list.map(item => `
-    <div class="card" style="margin-bottom: 12px; padding: 15px; border: 1px solid #ede4f0; border-radius: 12px; background: rgba(255, 255, 255, 0.9);">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px;">
-        <div class="card-title" style="font-weight: bold; font-size: 15px; color: #1a1a1a; margin-bottom: 0;">${item.title}</div>
-        <span style="font-size: 11px; padding: 2px 7px; border-radius: 6px; background: #f4edf9; color: #7d5a8c; flex-shrink: 0; font-weight: 700;">${item.tone}</span>
+  cardListEl.innerHTML = list.map(createProductCardHTML).join("");
+}
+
+// 마이 파우치(찜 목록) 렌더링 (renderPouch)
+function renderPouch() {
+  const countEl = document.getElementById("pouchCountText");
+  const pouchListEl = document.getElementById("pouchCardList");
+  if (!pouchListEl) return;
+
+  const savedItems = allProducts.filter((item) => likedIds.has(item._id));
+  const cleanPouchKeyword = state.pouchKeyword.trim().toLowerCase();
+
+  const filteredSaved = cleanPouchKeyword
+    ? savedItems.filter((item) => {
+        const koTone = toneKoreanMap[item.tone] || "";
+        const searchable = `${item.title} ${item.tone} ${koTone} ${item.lip} ${item.blusher} ${item.shadow}`.toLowerCase();
+        return searchable.includes(cleanPouchKeyword);
+      })
+    : savedItems;
+
+  if (countEl) {
+    countEl.innerText = cleanPouchKeyword
+      ? `검색 결과 ${filteredSaved.length}개 (전체 찜 ${savedItems.length}개)`
+      : `총 ${savedItems.length}개 저장됨`;
+  }
+
+  if (savedItems.length === 0) {
+    pouchListEl.innerHTML = `
+      <div class="empty-box">
+        <p>아직 마이 파우치에 저장된 조합이 없습니다.<br>조합 목록에서 <b>♡ 하트</b>를 눌러 나만의 파우치를 채워보세요!</p>
+        <button type="button" class="empty-reset-btn" onclick="switchTab('list')">조합 둘러보기</button>
       </div>
-      <div class="card-items" style="margin-bottom: 10px; display: flex; gap: 5px; flex-wrap: wrap;">
-        <span class="item-badge" style="background: #faf6fc; padding: 4px 8px; border-radius: 6px; font-size: 12px; color: #4a3f50;">립: ${item.lip}</span>
-        <span class="item-badge" style="background: #faf6fc; padding: 4px 8px; border-radius: 6px; font-size: 12px; color: #4a3f50;">블러셔: ${item.blusher}</span>
-        <span class="item-badge" style="background: #faf6fc; padding: 4px 8px; border-radius: 6px; font-size: 12px; color: #4a3f50;">섀도우: ${item.shadow}</span>
+    `;
+    return;
+  }
+
+  if (filteredSaved.length === 0) {
+    pouchListEl.innerHTML = `
+      <div class="empty-box">
+        <p>'${state.pouchKeyword}'에 해당하는 찜한 조합이 없습니다.</p>
+        <button type="button" class="empty-reset-btn" onclick="document.getElementById('pouchSearchClearBtn').click()">검색어 초기화</button>
       </div>
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-size: 11px; color: #888;">누적 구매 ${item._purchaseCount}건</span>
-        <span class="card-price" style="font-weight: 800; color: #d65a84; font-size: 15px;">${Number(item.price).toLocaleString()}원</span>
-      </div>
-    </div>
-  `).join("");
+    `;
+    return;
+  }
+
+  pouchListEl.innerHTML = filteredSaved.map(createProductCardHTML).join("");
 }
 
 // 하단 네비게이션 클릭
@@ -417,23 +442,25 @@ function switchTab(tab) {
   updateActive("bNavList", "list");
   updateActive("bNavPouch", "pouch");
 
-  const homeSection = document.getElementById("homeSection");
+  const pcSection = document.getElementById("personalColorSection");
   const resultSection = document.getElementById("resultSection");
-  const placeholderSection = document.getElementById("placeholderSection");
+  const pouchSection = document.getElementById("pouchSection");
 
   if (tab === "home") {
-    if (homeSection) homeSection.classList.remove("hidden");
+    if (pcSection) pcSection.classList.remove("hidden");
     if (resultSection) resultSection.classList.add("hidden");
-    if (placeholderSection) placeholderSection.classList.add("hidden");
+    if (pouchSection) pouchSection.classList.add("hidden");
   } else if (tab === "list") {
-    if (homeSection) homeSection.classList.add("hidden");
+    if (pcSection) pcSection.classList.add("hidden");
     if (resultSection) resultSection.classList.remove("hidden");
-    if (placeholderSection) placeholderSection.classList.add("hidden");
+    if (pouchSection) pouchSection.classList.add("hidden");
     renderList();
     window.scrollTo(0, 0);
   } else {
-    if (homeSection) homeSection.classList.add("hidden");
+    if (pcSection) pcSection.classList.add("hidden");
     if (resultSection) resultSection.classList.add("hidden");
-    if (placeholderSection) placeholderSection.classList.remove("hidden");
+    if (pouchSection) pouchSection.classList.remove("hidden");
+    renderPouch();
+    window.scrollTo(0, 0);
   }
 }
