@@ -14,53 +14,123 @@
 
     <!-- Header -->
     <header class="header">
-      <!-- 브랜드 로고 (클릭 시 홈으로 이동) -->
       <h1 class="logo" id="logoBtn" style="cursor: pointer;">Palette</h1>
-      <nav class="nav">
-        <button type="button" class="nav-btn active" id="btnNavHome">홈</button>
-        <button type="button" class="nav-btn" id="btnNavList">조합 목록</button>
-        <button type="button" class="nav-btn" id="btnNavPouch">마이 파우치</button>
-      </nav>
     </header>
 
     <!-- Main Content -->
     <main class="content">
 
-      <!-- 퍼스널컬러 선택 섹션 (홈 탭 전용) -->
-      <section class="personal-color-section" id="personalColorSection">
-        <div class="pc-header">
-          <h2>퍼스널컬러 진단 · 12톤 팔레트</h2>
-          <p>나에게 딱 맞는 톤을 선택하고 조합을 확인하세요</p>
-        </div>
+      <!-- 홈 탭 전용 영역 (퍼스널컬러 선택 + 요즘 뜨는 꿀조합 TOP 3) -->
+      <div id="homeSection">
+        <section class="personal-color-section" id="personalColorSection">
+          <div class="pc-header">
+            <h2>퍼스널컬러 진단 · 12톤 팔레트</h2>
+            <p>나에게 딱 맞는 톤을 선택하고 조합을 확인하세요</p>
+          </div>
 
-        <!-- 1단계: 4계절 선택 -->
-        <div class="season-group" id="seasonGroup">
-          <button type="button" class="season-btn active" data-season="봄">봄</button>
-          <button type="button" class="season-btn" data-season="여름">여름</button>
-          <button type="button" class="season-btn" data-season="가을">가을</button>
-          <button type="button" class="season-btn" data-season="겨울">겨울</button>
-        </div>
+          <!-- 1단계: 4계절 선택 -->
+          <div class="season-group" id="seasonGroup">
+            <button type="button" class="season-btn" data-season="봄">봄</button>
+            <button type="button" class="season-btn" data-season="여름">여름</button>
+            <button type="button" class="season-btn" data-season="가을">가을</button>
+            <button type="button" class="season-btn" data-season="겨울">겨울</button>
+          </div>
 
-        <!-- 2단계: 세부 3톤 선택 -->
-        <div class="subtone-title">세부 톤 선택</div>
-        <div class="subtone-group" id="subtoneGroup">
-          <!-- JS에서 동적 생성됩니다 -->
-        </div>
+          <!-- 2단계: 세부 3톤 선택 -->
+          <div id="subtoneWrapper" class="hidden">
+            <div class="subtone-title">세부 톤 선택</div>
+            <div class="subtone-group" id="subtoneGroup"></div>
+          </div>
+        </section>
 
-        <!-- 선택 상태 메시지 -->
-        <div class="selected-status" id="selectedStatusText">
-          봄 라이트 톤 선택됨.
-        </div>
-      </section>
+        <!-- 요즘 뜨는 꿀조합 TOP 3 섹션 -->
+        <section class="trending-section" id="trendingSection">
+          <div class="trending-header">
+            <div>
+              <span class="trending-badge">HOT PALETTE</span>
+              <h3>요즘 뜨는 꿀조합 TOP 3</h3>
+            </div>
+            <button type="button" class="trending-more-btn" id="trendingMoreBtn">전체보기 &gt;</button>
+          </div>
+          <div class="trending-list" id="trendingList">
+            <!-- JS에서 인기 조합 3개 동적 생성 -->
+          </div>
+        </section>
+      </div>
 
-      <!-- 조합 목록 섹션 (조합 목록 탭 전용) -->
+      <!-- 추천 조합 목록 섹션 (조합 목록 탭 전용) -->
       <section class="result-section hidden" id="resultSection">
-        <div class="result-header">
-          <span class="result-count"><strong id="currentSelectedToneTitle">봄 라이트</strong> 추천 조합</span>
+        <div class="explore-header">
+          <span class="explore-sub">EXPLORE PALETTE</span>
+          <h2 class="explore-title">원하는 메이크업 조합을 찾아보세요.</h2>
         </div>
-        <div class="card-list" id="cardList">
-          <!-- JS에서 동적 생성됩니다 -->
+
+        <div class="search-row">
+          <select id="toneSelect" class="tone-select" aria-label="퍼스널컬러 톤 선택">
+            <option value="ALL">전체 (300)</option>
+            <option value="봄 라이트">봄 라이트</option>
+            <option value="봄 트루">봄 트루</option>
+            <option value="봄 브라이트">봄 브라이트</option>
+            <option value="여름 라이트">여름 라이트</option>
+            <option value="여름 트루">여름 트루</option>
+            <option value="여름 소프트">여름 소프트</option>
+            <option value="가을 소프트">가을 소프트</option>
+            <option value="가을 트루">가을 트루</option>
+            <option value="가을 딥">가을 딥</option>
+            <option value="겨울 브라이트">겨울 브라이트</option>
+            <option value="겨울 트루">겨울 트루</option>
+            <option value="겨울 딥">겨울 딥</option>
+          </select>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="브랜드 또는 종류 검색"
+          />
         </div>
+
+        <div class="filter-wrap" id="filterChips">
+          <div class="filter-row">
+            <div class="filter-chips">
+              <button type="button" class="filter-chip" data-filter="under40k">4만원 이하</button>
+              <button type="button" class="filter-chip" data-filter="lipTint">틴트·글로스</button>
+              <button type="button" class="filter-chip" data-filter="eyePalette">아이팔레트</button>
+              <button type="button" class="filter-chip" data-filter="oliveBest">올영 베스트</button>
+            </div>
+            <div class="filter-actions">
+              <button type="button" id="moreFilterBtn" class="more-btn" title="필터 더보기">+</button>
+              <button type="button" id="resetFilterBtn" class="reset-btn" title="필터 초기화">↻</button>
+            </div>
+          </div>
+
+          <div class="extra-filter-chips hidden" id="extraFilterChips">
+            <button type="button" class="filter-chip" data-filter="under30k">3만원 이하</button>
+            <button type="button" class="filter-chip" data-filter="under50k">5만원 이하</button>
+            <button type="button" class="filter-chip" data-filter="brandRomand">롬앤</button>
+            <button type="button" class="filter-chip" data-filter="brandClio">클리오</button>
+            <button type="button" class="filter-chip" data-filter="brandPeripera">페리페라</button>
+            <button type="button" class="filter-chip" data-filter="brandDasique">데이지크</button>
+            <button type="button" class="filter-chip" data-filter="blusherPoint">블러셔·치크</button>
+            <button type="button" class="filter-chip" data-filter="moodGlow">글로우·촉촉</button>
+            <button type="button" class="filter-chip" data-filter="moodMute">음영·무드</button>
+          </div>
+        </div>
+
+        <div class="result-bar">
+          <span class="result-count" id="resultCountText">총 300개 조합</span>
+          <div class="sort-wrap">
+            <span class="sort-label">정렬</span>
+            <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+              <option value="recommend">추천순</option>
+              <option value="sales">판매순</option>
+              <option value="purchase">구매순</option>
+              <option value="priceAsc">낮은 가격순</option>
+              <option value="priceDesc">높은 가격순</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-list" id="cardList"></div>
       </section>
 
       <!-- 마이 파우치 전용 안내 영역 -->
@@ -72,13 +142,13 @@
 
     <!-- 하단 고정 네비게이션 -->
     <nav class="bottom-nav">
-      <button type="button" class="bottom-nav-btn active" id="bNavHome">
-        <span class="b-icon">🏠</span>
-        <span>홈</span>
-      </button>
       <button type="button" class="bottom-nav-btn" id="bNavList">
         <span class="b-icon">💄</span>
         <span>조합 목록</span>
+      </button>
+      <button type="button" class="bottom-nav-btn active" id="bNavHome">
+        <span class="b-icon">🏠</span>
+        <span>홈</span>
       </button>
       <button type="button" class="bottom-nav-btn" id="bNavPouch">
         <span class="b-icon">👝</span>
