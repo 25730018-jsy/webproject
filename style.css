@@ -6,7 +6,7 @@
 }
 
 body {
-  background-color: #e9e9e9;
+  background-color: #ebe8ef;
   display: flex;
   justify-content: center;
   min-height: 100vh;
@@ -15,99 +15,87 @@ body {
 #app {
   width: 100%;
   max-width: 420px;
-  background-color: #ffffff;
+  /* 연한 파스텔 라벤더/핑크 그라데이션 배경 */
+  background: linear-gradient(180deg, #FDF7FA 0%, #F7F9FF 100%);
   min-height: 100vh;
-  padding: 16px 16px 80px 16px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 20px 16px 84px 16px;
+  box-shadow: 0 0 18px rgba(109, 89, 122, 0.08);
   position: relative;
 }
 
 /* Header */
 .header {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .logo {
   font-size: 24px;
   font-weight: 900;
-  margin-bottom: 12px;
+  color: #5c4966;
+  margin-bottom: 4px;
   letter-spacing: -0.5px;
   display: inline-block;
   user-select: none;
 }
 
-.nav {
-  display: flex;
-  gap: 8px;
-}
-
-.nav-btn {
-  flex: 1;
-  padding: 10px 0;
-  border: 1px solid #dcdcdc;
-  background-color: #ffffff;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.nav-btn.active {
-  background-color: #1a1a1a;
-  color: #ffffff;
-  border-color: #1a1a1a;
-}
-
-/* Personal Color Section */
+/* Personal Color Section (홈 탭) */
 .personal-color-section {
-  margin-bottom: 24px;
-  background-color: #fafafa;
-  padding: 16px;
-  border-radius: 8px;
-  border: 1px solid #eeeeee;
+  margin-bottom: 20px;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px solid #f0e4ec;
+  box-shadow: 0 4px 14px rgba(180, 140, 165, 0.06);
 }
 
 .pc-header h2 {
   font-size: 16px;
-  font-weight: bold;
-  color: #1a1a1a;
+  font-weight: 800;
+  color: #2b2330;
   margin-bottom: 4px;
 }
 
 .pc-header p {
   font-size: 12px;
-  color: #777777;
+  color: #827689;
   margin-bottom: 14px;
 }
 
 .season-group {
   display: flex;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 4px;
 }
 
 .season-btn {
   flex: 1;
   padding: 12px 0;
-  border: 1px solid #dddddd;
+  border: 1px solid #eadce5;
   background-color: #ffffff;
+  color: #4a3f50;
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 10px;
   transition: all 0.2s;
 }
 
 .season-btn.active {
-  background-color: #1a1a1a;
+  background: linear-gradient(135deg, #f3b5c8 0%, #c9bdf2 100%);
   color: #ffffff;
-  border-color: #1a1a1a;
+  border-color: transparent;
+  box-shadow: 0 3px 8px rgba(201, 189, 242, 0.4);
+}
+
+#subtoneWrapper {
+  margin-top: 14px;
 }
 
 .subtone-title {
-  font-size: 13px;
-  font-weight: bold;
-  color: #555;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6d5e75;
   margin-bottom: 8px;
 }
 
@@ -115,91 +103,399 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 14px;
 }
 
 .subtone-btn {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #eee3ea;
   background-color: #ffffff;
+  color: #332b38;
   font-size: 13px;
+  font-weight: 600;
   text-align: left;
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 10px;
   transition: all 0.2s;
 }
 
+.subtone-btn:hover {
+  background-color: #fdf5f9;
+  border-color: #e4c4d7;
+}
+
 .subtone-btn.active {
-  background-color: #333333;
+  background-color: #6d597a;
   color: #ffffff;
-  border-color: #333333;
+  border-color: #6d597a;
   font-weight: bold;
 }
 
-.selected-status {
-  font-size: 13px;
-  font-weight: bold;
-  color: #1a1a1a;
-  padding: 12px;
-  background-color: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  text-align: center;
+/* === 요즘 뜨는 꿀조합 TOP 3 섹션 === */
+.trending-section {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px solid #ece6f5;
+  box-shadow: 0 4px 14px rgba(155, 145, 195, 0.06);
 }
 
-/* 추천 결과 카드 */
-.result-header {
+.trending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
   margin-bottom: 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #eeeeee;
-  font-size: 15px;
 }
 
+.trending-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b56584;
+  background-color: #fcebf2;
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-bottom: 4px;
+  letter-spacing: 0.4px;
+}
+
+.trending-header h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #2b2330;
+}
+
+.trending-more-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #827689;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.trending-more-btn:hover {
+  color: #4a3f50;
+}
+
+.trending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trending-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 12px;
+  background-color: #ffffff;
+  border: 1px solid #f0e8f4;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.trending-card:hover {
+  transform: translateY(-1px);
+  border-color: #dfc6e6;
+  box-shadow: 0 4px 12px rgba(160, 130, 180, 0.1);
+}
+
+.rank-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.rank-badge.rank-1 {
+  background: linear-gradient(135deg, #f6b2c6 0%, #e598b4 100%);
+  color: #ffffff;
+}
+
+.rank-badge.rank-2 {
+  background: linear-gradient(135deg, #cbbcf6 0%, #b19ee8 100%);
+  color: #ffffff;
+}
+
+.rank-badge.rank-3 {
+  background-color: #f3ecf7;
+  color: #7d6b8a;
+}
+
+.trending-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.trending-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.trending-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #221c26;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trending-tone-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #7d5a8c;
+  background-color: #f4edf9;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.trending-items-text {
+  font-size: 11.5px;
+  color: #6e6475;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.trending-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.trending-sales {
+  color: #96899e;
+}
+
+.trending-price {
+  font-weight: 800;
+  color: #d65a84;
+  font-size: 12.5px;
+}
+
+/* === 올리브영 스타일 검색 · 필터 · 정렬 UI === */
+.explore-header {
+  margin-bottom: 14px;
+}
+
+.explore-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #888888;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+
+.explore-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.4px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tone-select {
+  width: 112px;
+  flex-shrink: 0;
+  padding: 10px 8px;
+  border: 1px solid #e2d8e4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #e2d8e4;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 13px;
+  color: #1a1a1a;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #8c6d9c;
+}
+
+.filter-wrap {
+  margin-bottom: 14px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.extra-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.filter-chip {
+  padding: 6px 7px;
+  border: 1px solid #e2d8e4;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #333333;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.filter-chip.active {
+  background-color: #6d597a;
+  color: #ffffff;
+  border-color: #6d597a;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.more-btn,
+.reset-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e2d8e4;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.more-btn.open {
+  background-color: #efe8f4;
+  border-color: #d6c8e0;
+}
+
+.reset-btn:hover {
+  background-color: #f8f3fa;
+}
+
+.result-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  margin-bottom: 12px;
+  border-top: 1px solid #ebe2ee;
+  border-bottom: 1px solid #ebe2ee;
+  font-size: 13px;
+}
+
+.result-count {
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sort-label {
+  font-size: 12px;
+  color: #888888;
+}
+
+.sort-select {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a1a;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 카드 리스트 */
 .card-list {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.card {
-  border: 1px solid #e0e0e0;
-  padding: 14px;
-  background-color: #ffffff;
+.empty-box {
+  padding: 36px 16px;
+  text-align: center;
+  border: 1px solid #ebe2ee;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.empty-box p {
+  font-size: 13px;
+  color: #666666;
+  margin-bottom: 12px;
+}
+
+.empty-reset-btn {
+  padding: 8px 14px;
+  border: none;
   border-radius: 6px;
-}
-
-.card-title {
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-
-.card-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.item-badge {
-  background-color: #f2f2f2;
-  padding: 4px 8px;
+  background-color: #6d597a;
+  color: #ffffff;
   font-size: 12px;
-  color: #333;
-  border-radius: 4px;
-}
-
-.card-price {
-  font-size: 14px;
-  font-weight: bold;
-  color: #1a1a1a;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .placeholder-section {
   text-align: center;
   padding: 60px 0;
-  color: #888;
+  color: #888888;
   font-size: 14px;
 }
 
@@ -216,8 +512,9 @@ body {
   width: 100%;
   max-width: 420px;
   height: 60px;
-  background-color: #ffffff;
-  border-top: 1px solid #e0e0e0;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #ede4f0;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -232,7 +529,7 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  color: #777777;
+  color: #8c7f94;
   cursor: pointer;
   flex: 1;
   height: 100%;
@@ -244,6 +541,6 @@ body {
 }
 
 .bottom-nav-btn.active {
-  color: #1a1a1a;
+  color: #5c4966;
   font-weight: bold;
 }
