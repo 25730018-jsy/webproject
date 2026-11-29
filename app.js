@@ -131,6 +131,20 @@ const toneKoreanMap = Object.fromEntries(
   Object.entries(toneEnglishMap).map(([ko, en]) => [en, ko])
 );
 
+// 계절(Spring/Summer/Autumn/Winter) × 카테고리(LIP/CHEEK/EYE) ➔ ./images/ 파일 자동 매핑
+function getSwatchImagePath(enTone, category) {
+  const toneStr = (enTone || "").toLowerCase();
+  let seasonKey = "spring";
+  if (toneStr.includes("summer") || toneStr.includes("여름")) seasonKey = "summer";
+  else if (toneStr.includes("autumn") || toneStr.includes("가을")) seasonKey = "autumn";
+  else if (toneStr.includes("winter") || toneStr.includes("겨울")) seasonKey = "winter";
+
+  const catStr = (category || "LIP").toLowerCase();
+  const catKey = catStr === "cheek" ? "cheek" : catStr === "eye" ? "eye" : "lip";
+
+  return `./images/${seasonKey}_${catKey}.png`;
+}
+
 // 원본 300개 데이터 배열
 let allProducts = [];
 
@@ -290,7 +304,7 @@ function updatePouchBadge() {
   badge.classList.toggle("hidden", totalCount === 0);
 }
 
-// 세트 하트가 켜져 있는지 판별 (세트 ID가 직접 찜되어 있거나, 하위 3개 단품이 전부 찜되어 있을 때)
+// 세트 하트가 켜져 있는지 판별
 function isSetFullyLiked(item) {
   if (!item) return false;
   if (likedIds.has(item._id)) return true;
@@ -300,7 +314,7 @@ function isSetFullyLiked(item) {
   return likedSingleItems.has(lipKey) && likedSingleItems.has(cheekKey) && likedSingleItems.has(eyeKey);
 }
 
-// 세트 전체 찜하기 토글 ➔ 하위 3개(LIP, CHEEK, EYE) 하트도 동시에 모두 켜지고 꺼짐
+// 세트 전체 찜하기 토글
 function toggleWish(itemId) {
   const targetItem = allProducts.find((p) => p._id === itemId);
   const currentlyLiked = targetItem ? isSetFullyLiked(targetItem) : likedIds.has(itemId);
@@ -344,7 +358,7 @@ function toggleWish(itemId) {
   refreshAllViews();
 }
 
-// 개별 단품(LIP / CHEEK / EYE) 하트 토글 ➔ 3개 다 켜지면 세트 하트도 함께 연동
+// 개별 단품(LIP / CHEEK / EYE) 하트 토글
 function toggleSingleItemWish(category, encodedName, encodedTone, encodedSourceTitle) {
   const name = decodeURIComponent(encodedName);
   const tone = decodeURIComponent(encodedTone);
@@ -353,7 +367,6 @@ function toggleSingleItemWish(category, encodedName, encodedTone, encodedSourceT
 
   if (likedSingleItems.has(key)) {
     likedSingleItems.delete(key);
-    // 이 단품을 포함하던 세트 전체 찜 상태도 함께 해제하여 시각적 불일치 방지
     allProducts.forEach((p) => {
       if (
         (category === "LIP" && p.lip === name) ||
@@ -371,7 +384,6 @@ function toggleSingleItemWish(category, encodedName, encodedTone, encodedSourceT
       tone,
       sourceTitle
     });
-    // 3개 항목이 모두 개별 찜되었다면 세트 찜에도 자동 반영
     allProducts.forEach((p) => {
       if (
         likedSingleItems.has(`LIP::${p.lip}`) &&
@@ -713,18 +725,28 @@ function renderQuickSearch() {
   listEl.innerHTML = matched.map(createProductCardHTML).join("");
 }
 
+/* === 립 · 블러셔 · 섀도우 각 줄 (발색 썸네일 포함) === */
 function createItemRowHTML(category, catClass, name, item) {
   const key = `${category}::${name}`;
   const isItemLiked = likedSingleItems.has(key);
   const encName = encodeURIComponent(name || "");
   const encTone = encodeURIComponent(item.tone || "");
   const encTitle = encodeURIComponent(item.title || "");
+  const imgSrc = getSwatchImagePath(item.tone, category);
 
   return `
     <div class="item-row">
       <div class="item-left-group">
-        <span class="item-cat ${catClass}">${category}</span>
-        <span class="item-name">${name}</span>
+        <img
+          src="${imgSrc}"
+          alt="${category} 발색"
+          class="item-thumb-img"
+          loading="lazy"
+        />
+        <div class="item-text-col">
+          <span class="item-cat ${catClass}">${category}</span>
+          <span class="item-name">${name}</span>
+        </div>
       </div>
       <button
         type="button"
@@ -737,7 +759,7 @@ function createItemRowHTML(category, catClass, name, item) {
   `;
 }
 
-/* === 전체 인기 랭킹 탭 렌더링 (전체 TOP 30 및 계절별 랭킹 다수 노출) === */
+/* === 전체 인기 랭킹 탭 렌더링 === */
 function initRankControls() {
   const rankTabs = document.getElementById("rankSeasonTabs");
   if (!rankTabs) return;
@@ -1088,9 +1110,16 @@ function renderPouch() {
         const koTone = toneKoreanMap[s.tone] || s.tone;
         const pillClass = getTonePillClass(s.tone);
         const encKey = encodeURIComponent(s.key);
+        const imgSrc = getSwatchImagePath(s.tone, s.category);
 
         return `
           <div class="single-item-card">
+            <img
+              src="${imgSrc}"
+              alt="${s.category} 발색"
+              class="single-thumb-img"
+              loading="lazy"
+            />
             <div class="single-item-left">
               <div class="single-item-top">
                 <span class="item-cat ${catClass}">${s.category}</span>

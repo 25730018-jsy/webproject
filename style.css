@@ -108,13 +108,11 @@ body {
   cursor: pointer;
 }
 
-/* 슬라이드 1: 겨울 시즌 추천 */
 .slide-winter {
   background: linear-gradient(135deg, #f5ecf7 0%, #e5d7f0 100%);
   color: #3b2245;
 }
 
-/* 슬라이드 2: 올리브영 (화이트 & 그린 톤) */
 .slide-olive {
   background: linear-gradient(135deg, #ffffff 0%, #edf7e1 100%);
   color: #253b12;
@@ -125,7 +123,6 @@ body {
   color: #ffffff;
 }
 
-/* 슬라이드 3: 무신사 뷰티 (블랙 & 화이트 톤) */
 .slide-musinsa {
   background: linear-gradient(135deg, #181818 0%, #000000 100%);
   color: #ffffff;
@@ -136,7 +133,6 @@ body {
   color: #000000;
 }
 
-/* 슬라이드 4: Palette PRO 멤버십 */
 .slide-pro {
   background: linear-gradient(135deg, #5c3d28 0%, #3d2616 100%);
   color: #fffdf9;
@@ -201,7 +197,6 @@ body {
   background-color: rgba(255, 255, 255, 0.14);
 }
 
-/* 올리브영 & 무신사 뷰티 실제 로고 박스 */
 .promo-logo-box {
   width: 56px;
   height: 56px;
@@ -397,7 +392,6 @@ body {
   flex-shrink: 0;
 }
 
-/* 1단계: 4계절 팔레트 칸 */
 .season-group {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1068,7 +1062,6 @@ body {
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
 }
 
-/* 베스트 왕관 랭킹 카드 강조 */
 .product-card.rank-top-1 {
   border: 2px solid #dfa038;
   background: linear-gradient(180deg, #fffaf0 0%, #fffdf9 100%);
@@ -1149,7 +1142,6 @@ body {
   letter-spacing: -0.2px;
 }
 
-/* === 마이 파우치 상단: 로그인 & 내 계정 프로필 카드 === */
 .pouch-auth-box {
   background: linear-gradient(155deg, #f4eadc 0%, #eadac6 100%);
   border: 1.5px solid #d8c3aa;
@@ -1321,7 +1313,6 @@ body {
   color: #4a3525;
 }
 
-/* 마이 파우치 섹션 구분 타이틀 */
 .pouch-section-label {
   font-size: 12.5px;
   font-weight: 700;
@@ -1343,7 +1334,7 @@ body {
 
 /* 개별 단품 찜 카드 (마이 파우치용) */
 .single-item-card {
-  padding: 12px 14px;
+  padding: 10px 12px;
   border: 1.5px solid #e8dac9;
   border-radius: 15px;
   background-color: #fffdf9;
@@ -1352,6 +1343,18 @@ body {
   align-items: center;
   gap: 10px;
   box-shadow: 0 3px 10px rgba(92, 68, 48, 0.05);
+}
+
+.single-thumb-img {
+  width: 48px;
+  height: 48px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid #e2d1be;
+  background-color: #ffffff;
 }
 
 .single-item-left {
@@ -1629,7 +1632,6 @@ body {
   color: #b8255f;
 }
 
-/* 세트 전체 하트 찜 버튼 */
 .wish-btn {
   width: 30px;
   height: 30px;
@@ -1663,7 +1665,7 @@ body {
   100% { transform: scale(1); }
 }
 
-/* 립 · 블러셔 · 섀도우 3종 줄 + 오른쪽 개별 하트 버튼 */
+/* 립 · 블러셔 · 섀도우 3종 줄 + 1:1 발색 썸네일 + 개별 하트 버튼 */
 .card-items {
   margin-bottom: 12px;
   display: flex;
@@ -1679,22 +1681,43 @@ body {
   font-size: 12.5px;
   color: #4a3525;
   background-color: #f7f1e8;
-  padding: 5px 8px 5px 10px;
-  border-radius: 9px;
+  padding: 6px 8px 6px 6px;
+  border-radius: 10px;
 }
 
 .item-left-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.item-thumb-img {
+  width: 40px;
+  height: 40px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid #e2d1be;
+  background-color: #ffffff;
+}
+
+.item-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   min-width: 0;
   flex: 1;
 }
 
 .item-cat {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
-  padding: 2px 6px;
+  padding: 1.5px 6px;
   border-radius: 5px;
   flex-shrink: 0;
 }
@@ -1715,16 +1738,18 @@ body {
 }
 
 .item-name {
-  font-weight: 400;
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3d2b1f;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* 개별 화장품 줄 오른쪽 하트 버튼 */
 .item-wish-btn {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background-color: #fffdf9;
   border: 1px solid #e2d1be;
@@ -1807,7 +1832,7 @@ body {
   display: none !important;
 }
 
-/* Bottom Nav (5탭: 인기 랭킹 \ 검색 \ 팔레트 홈 \ 리스트 \ 마이 파우치) */
+/* Bottom Nav */
 .bottom-nav {
   position: fixed;
   bottom: 0;
