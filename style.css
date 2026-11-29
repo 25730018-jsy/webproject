@@ -28,7 +28,7 @@ body {
 
 /* Header */
 .header {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid #eadfd2;
 }
@@ -78,7 +78,216 @@ body {
   border-radius: 999px;
 }
 
-/* === 홈 탭: 베이지 아틀리에 배너 === */
+/* === 1) 제일 위: 자동 전환 이벤트·제휴 광고 슬라이드 배너 === */
+.promo-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  border: 1.5px solid #dfd0be;
+  box-shadow: 0 5px 14px rgba(92, 68, 48, 0.09);
+  background-color: #ffffff;
+}
+
+.promo-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.promo-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 112px;
+  padding: 16px 16px 38px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+/* 슬라이드 1: 겨울 시즌 추천 */
+.slide-winter {
+  background: linear-gradient(135deg, #f5ecf7 0%, #e5d7f0 100%);
+  color: #3b2245;
+}
+
+/* 슬라이드 2: 올리브영 (화이트 & 그린 톤) */
+.slide-olive {
+  background: linear-gradient(135deg, #ffffff 0%, #edf7e1 100%);
+  color: #253b12;
+}
+
+.slide-olive .promo-pill {
+  background-color: #82bc29;
+  color: #ffffff;
+}
+
+/* 슬라이드 3: 무신사 뷰티 (블랙 & 화이트 톤) */
+.slide-musinsa {
+  background: linear-gradient(135deg, #181818 0%, #000000 100%);
+  color: #ffffff;
+}
+
+.slide-musinsa .promo-pill {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* 슬라이드 4: Palette PRO 멤버십 */
+.slide-pro {
+  background: linear-gradient(135deg, #5c3d28 0%, #3d2616 100%);
+  color: #fffdf9;
+}
+
+.slide-pro .promo-pill {
+  background-color: rgba(244, 185, 66, 0.24);
+  color: #ffd77a;
+}
+
+.promo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.promo-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  background-color: rgba(255, 255, 255, 0.78);
+  color: inherit;
+}
+
+.promo-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.36;
+  margin-bottom: 3px;
+  letter-spacing: -0.25px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.promo-sub {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.promo-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background-color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.slide-pro .promo-icon-badge {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* 올리브영 & 무신사 뷰티 실제 로고 박스 */
+.promo-logo-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.logo-box-white {
+  background-color: #ffffff;
+  border: 1.5px solid #cfe6b0;
+  box-shadow: 0 3px 8px rgba(85, 130, 30, 0.14);
+}
+
+.logo-box-black {
+  background-color: #000000;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  padding: 4px;
+}
+
+.promo-brand-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.promo-controls {
+  position: absolute;
+  bottom: 9px;
+  left: 16px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.promo-dots {
+  display: flex;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.promo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  background-color: rgba(130, 115, 100, 0.42);
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.promo-dot.active {
+  width: 18px;
+  background-color: #c86d51;
+}
+
+.promo-arrows {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(45, 35, 28, 0.62);
+  color: #fffdf9;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.promo-arrow-btn {
+  background: none;
+  border: none;
+  color: #fffdf9;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+/* === 2) 아틀리에 메인 로고 배너 === */
 .hero-banner {
   background: linear-gradient(135deg, #d7b89c 0%, #c69f7e 100%);
   color: #fffdf9;
@@ -126,19 +335,24 @@ body {
 }
 
 .hero-3d-wrap {
-  width: 76px;
-  height: 76px;
+  width: 80px;
+  height: 80px;
   border-radius: 18px;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, #fbf3ea 0%, #ebd8c3 100%);
-  border: 1.5px solid rgba(255, 253, 249, 0.75);
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 253, 249, 0.85);
   box-shadow: 0 4px 10px rgba(74, 53, 37, 0.16);
 }
 
-/* 실제 베이지 나무/파우더 팔레트 판(Board) */
+.hero-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.35);
+}
+
+/* === 3) 실제 베이지 나무/파우더 팔레트 판(Board) === */
 .palette-board {
   background: linear-gradient(160deg, #f3e8da 0%, #e7d7c3 100%);
   padding: 18px 15px 20px 15px;
@@ -149,21 +363,21 @@ body {
     inset 0 2px 4px rgba(255, 255, 255, 0.85),
     inset 0 -3px 6px rgba(168, 140, 110, 0.22);
   position: relative;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .palette-board-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
 }
 
 .palette-board-top h3 {
   font-size: 15px;
   font-weight: 700;
   color: #4a3525;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
   letter-spacing: -0.2px;
 }
 
@@ -278,8 +492,8 @@ body {
 
 /* 2단계: 3구 섀도우 팔레트 팬 그리드 */
 #subtoneWrapper {
-  margin-top: 18px;
-  padding-top: 15px;
+  margin-top: 16px;
+  padding-top: 14px;
   border-top: 1px dashed #cbb499;
   animation: slideDownFade 0.24s ease forwards;
 }
@@ -388,11 +602,11 @@ body {
     inset 0 3px 7px rgba(138, 92, 58, 0.22);
 }
 
-/* === 홈 하단 큐레이션 2열 카드 === */
+/* === 4) 홈 하단 큐레이션 2열 카드 === */
 .home-showcase {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .showcase-header {
@@ -442,7 +656,7 @@ body {
 
 .feature-illust-box {
   width: 100%;
-  height: 86px;
+  height: 82px;
   border-radius: 13px;
   display: flex;
   align-items: center;
@@ -480,6 +694,106 @@ body {
   background-color: #f6e8da;
   padding: 2px 7px;
   border-radius: 999px;
+}
+
+/* === 앱 내 커스텀 Palette PRO 구독 모달 === */
+.pro-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(45, 31, 21, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+  animation: slideDownFade 0.2s ease forwards;
+}
+
+.pro-modal-card {
+  width: 100%;
+  max-width: 360px;
+  background: linear-gradient(165deg, #fffdf9 0%, #f5eadc 100%);
+  border: 1.5px solid #d5bfa6;
+  border-radius: 24px;
+  padding: 20px 18px;
+  box-shadow: 0 18px 40px rgba(45, 31, 21, 0.28);
+}
+
+.pro-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.pro-modal-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fffdf9;
+  background: linear-gradient(135deg, #7c5233 0%, #4a2e19 100%);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pro-modal-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d5bfa6;
+  background-color: #fbf7f2;
+  color: #6b482e;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pro-modal-title {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #3d2b1f;
+  line-height: 1.38;
+  margin-bottom: 8px;
+}
+
+.pro-modal-desc {
+  font-size: 12.5px;
+  color: #6b482e;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.pro-modal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background-color: #fcf9f4;
+  border: 1px solid #e2d1be;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a3525;
+}
+
+.pro-modal-cta {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #c86d51 0%, #a64d32 100%);
+  color: #fffdf9;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7a331e;
+}
+
+.pro-modal-cta:active {
+  transform: translateY(4px);
+  box-shadow: none;
 }
 
 /* === 4계절 1등 TOP 4 하단 전체 랭킹 보기 버튼 === */

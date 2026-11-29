@@ -27,35 +27,87 @@
     <main class="content">
 
       <!-- =====================================
-           1. 팔레트 홈 탭
+1. 팔레트 홈 탭
            ===================================== -->
       <section class="personal-color-section" id="personalColorSection">
+
+        <!-- 1) 제일 위: 자동 전환 이벤트·제휴 광고 슬라이드 배너 -->
+        <div class="promo-carousel" id="promoCarousel" aria-label="프로모션 및 이벤트 배너">
+          <div class="promo-track" id="promoTrack">
+            <!-- 슬라이드 1: 겨울 시즌 추천 -->
+            <div class="promo-slide slide-winter" onclick="switchTab('rank'); setTimeout(() => { const btn = document.querySelector('.rank-tab-btn[data-rank-season=&quot;겨울&quot;]'); if(btn) btn.click(); }, 50);">
+              <div class="promo-content">
+                <span class="promo-pill">❄️ WINTER SEASON PICK</span>
+                <h3 class="promo-title">겨울 쿨톤의 계절! 분위기 딥·트루 조합</h3>
+                <p class="promo-sub">올겨울 가장 사랑받는 겨울 쿨톤 베스트 랭킹 보기 →</p>
+              </div>
+              <div class="promo-icon-badge" aria-hidden="true">❄️</div>
+            </div>
+
+            <!-- 슬라이드 2: 올리브영 세일 배너 (화이트 & 그린 톤 + 올리브영 로고) -->
+            <div class="promo-slide slide-olive" onclick="goFilteredList('oliveBest')">
+              <div class="promo-content">
+                <span class="promo-pill">OLIVE YOUNG × Palette FESTA</span>
+                <h3 class="promo-title">올영 세일 기간! 추천 3종 세트 최대 35%</h3>
+                <p class="promo-sub">올리브영 베스트 인기 조합 리스트 바로 보기 →</p>
+              </div>
+              <div class="promo-logo-box logo-box-white">
+                <img src="./images/olive.png" alt="올리브영 로고" class="promo-brand-img" />
+              </div>
+            </div>
+
+            <!-- 슬라이드 3: 무신사 뷰티 할인 배너 (블랙 & 화이트 톤 + 무신사 뷰티 로고) -->
+            <div class="promo-slide slide-musinsa" onclick="goFilteredList('musinsaBest')">
+              <div class="promo-content">
+                <span class="promo-pill">MUSINSA BEAUTY WEEK</span>
+                <h3 class="promo-title">무신사 뷰티 할인 기간! 인기 제품 보러가기</h3>
+                <p class="promo-sub">무신사 뷰티 베스트 조합 리스트 바로 보기 →</p>
+              </div>
+              <div class="promo-logo-box logo-box-black">
+                <img src="./images/musinsa.png" alt="무신사 뷰티 로고" class="promo-brand-img" />
+              </div>
+            </div>
+
+            <!-- 슬라이드 4: Palette PRO 유료 구독 광고 (커스텀 모달 오픈) -->
+            <div class="promo-slide slide-pro" onclick="openProModal()">
+              <div class="promo-content">
+                <span class="promo-pill">💎 PALETTE PRO 멤버십</span>
+                <h3 class="promo-title">유료 구독하면 AI 퍼스널 진단까지 가능!</h3>
+                <p class="promo-sub">정밀 12톤 진단부터 1:1 파우치 컨설팅까지 →</p>
+              </div>
+              <div class="promo-icon-badge" aria-hidden="true">👑</div>
+            </div>
+          </div>
+
+          <!-- 슬라이드 좌우 컨트롤 & 인디케이터 -->
+          <div class="promo-controls">
+            <div class="promo-dots" id="promoDots">
+              <button type="button" class="promo-dot active" data-slide="0" aria-label="1번 배너"></button>
+              <button type="button" class="promo-dot" data-slide="1" aria-label="2번 배너"></button>
+              <button type="button" class="promo-dot" data-slide="2" aria-label="3번 배너"></button>
+              <button type="button" class="promo-dot" data-slide="3" aria-label="4번 배너"></button>
+            </div>
+            <div class="promo-arrows">
+              <button type="button" class="promo-arrow-btn" id="promoPrevBtn" aria-label="이전 배너">‹</button>
+              <span class="promo-counter" id="promoCounter">1 / 4</span>
+              <button type="button" class="promo-arrow-btn" id="promoNextBtn" aria-label="다음 배너">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) 아틀리에 메인 로고 배너 -->
         <div class="hero-banner">
           <div class="hero-text-col">
             <span class="hero-tag">12-TONE MAKEUP ATELIER</span>
             <h2 class="hero-title">나만의 컬러 팔레트를<br>꾹 눌러 조합 완성!</h2>
             <p class="hero-desc">팔레트 팬을 터치해 3종 풀세트를 확인하세요</p>
           </div>
-          <div class="hero-3d-wrap" aria-hidden="true">
-            <svg viewBox="0 0 80 80" width="64" height="64">
-              <defs>
-                <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#fff8ef"/>
-                  <stop offset="100%" stop-color="#e3cbb0"/>
-                </linearGradient>
-              </defs>
-              <path d="M40 12 C58 12, 70 24, 68 40 C66 54, 54 66, 38 66 C28 66, 24 58, 28 51 C31 46, 26 42, 20 44 C13 46, 10 38, 13 28 C17 17, 27 12, 40 12 Z" fill="url(#woodGrad)" stroke="#c8ab8c" stroke-width="2"/>
-              <circle cx="23" cy="33" r="4.5" fill="#c69f7e"/>
-              <circle cx="33" cy="22" r="4.5" fill="#ff8577"/>
-              <circle cx="46" cy="21" r="4.5" fill="#ffb86c"/>
-              <circle cx="56" cy="29" r="4.5" fill="#d982b5"/>
-              <circle cx="55" cy="43" r="4.5" fill="#9b5de5"/>
-              <circle cx="44" cy="53" r="4.5" fill="#c85a32"/>
-            </svg>
+          <div class="hero-3d-wrap">
+            <img src="./images/logo.png" alt="Palette 로고" class="hero-logo-img" />
           </div>
         </div>
 
-        <!-- 베이지 팔레트 판 -->
+        <!-- 3) 베이지 팔레트 판 -->
         <div class="palette-board">
           <div class="palette-board-top">
             <div>
@@ -96,7 +148,7 @@
           </div>
         </div>
 
-        <!-- 홈 하단 아틀리에 큐레이션 2열 카드 (TOP 4 + 12색 톤 가이드) -->
+        <!-- 4) 홈 하단 아틀리에 큐레이션 2열 카드 (TOP 4 + 12색 톤 가이드) -->
         <div class="home-showcase">
           <div class="showcase-header">
             <span class="showcase-title">PALETTE CURATION</span>
@@ -186,7 +238,7 @@
       </section>
 
       <!-- =====================================
-           2. 검색 탭
+2. 검색 탭
            ===================================== -->
       <section class="search-tab-section hidden" id="searchTabSection">
         <div class="explore-header">
@@ -222,7 +274,7 @@
       </section>
 
       <!-- =====================================
-           3. 리스트 탭
+3. 리스트 탭
            ===================================== -->
       <section class="result-section hidden" id="resultSection">
         <div class="explore-header">
@@ -269,6 +321,7 @@
           </div>
 
           <div class="extra-filter-chips hidden" id="extraFilterChips">
+            <button type="button" class="filter-chip" data-filter="musinsaBest">무신사 뷰티</button>
             <button type="button" class="filter-chip" data-filter="under30k">3만원 이하</button>
             <button type="button" class="filter-chip" data-filter="under50k">5만원 이하</button>
             <button type="button" class="filter-chip" data-filter="brandRomand">롬앤</button>
@@ -299,7 +352,7 @@
       </section>
 
       <!-- =====================================
-           4. 인기 랭킹 탭 (전체 랭킹 다수 노출)
+4. 인기 랭킹 탭 (전체 랭킹 다수 노출)
            ===================================== -->
       <section class="rank-section hidden" id="rankSection">
         <div class="rank-hero-card">
@@ -333,7 +386,7 @@
       </section>
 
       <!-- =====================================
-           5. 마이 파우치 탭
+5. 마이 파우치 탭
            ===================================== -->
       <section class="pouch-section hidden" id="pouchSection">
         <div class="explore-header">
@@ -362,6 +415,26 @@
 
     </main>
 
+    <!-- 앱 내 커스텀 Palette PRO 구독 모달창 -->
+    <div class="pro-modal-backdrop hidden" id="proModalBackdrop" onclick="closeProModal()">
+      <div class="pro-modal-card" onclick="event.stopPropagation()">
+        <div class="pro-modal-top">
+          <span class="pro-modal-badge">💎 PALETTE PRO MEMBERSHIP</span>
+          <button type="button" class="pro-modal-close" onclick="closeProModal()" aria-label="닫기">✕</button>
+        </div>
+        <h3 class="pro-modal-title">AI 정밀 퍼스널 컬러 진단부터<br>맞춤 파우치 컨설팅까지</h3>
+        <p class="pro-modal-desc">월 <strong>2,900원</strong>으로 나에게 딱 맞는 12톤 정밀 진단과 전문가 추천 조합을 무제한으로 이용하세요.</p>
+        <ul class="pro-modal-list">
+          <li>✨ 카메라 기반 AI 12톤 정밀 퍼스널 진단</li>
+          <li>💄 내 파우치 화장품 톤 매칭도 정밀 분석</li>
+          <li>🎁 올리브영·무신사 뷰티 전용 시크릿 할인 쿠폰</li>
+        </ul>
+        <button type="button" class="pro-modal-cta" onclick="closeProModal(); switchTab('guide');">
+          12색 톤 가이드 먼저 둘러보기 →
+        </button>
+      </div>
+    </div>
+
     <!-- 하단 고정 5탭 네비게이션: 인기 랭킹 \ 검색 \ 팔레트 홈 \ 리스트 \ 마이 파우치 -->
     <nav class="bottom-nav">
       <button type="button" class="bottom-nav-btn" id="bNavRank">
@@ -388,6 +461,110 @@
     </nav>
 
   </div>
+
+  <!-- 프로모션 슬라이드 배너, 필터 이동 & PRO 모달 스크립트 -->
+  <script>
+    function openProModal() {
+      const modal = document.getElementById("proModalBackdrop");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeProModal() {
+      const modal = document.getElementById("proModalBackdrop");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    // 올리브영 / 무신사 뷰티 배너 클릭 시 리스트 탭으로 이동 후 해당 필터 자동 활성화
+    function goFilteredList(filterKey) {
+      if (typeof switchTab === "function") switchTab("list");
+      setTimeout(() => {
+        const resetBtn = document.getElementById("resetFilterBtn");
+        if (resetBtn) resetBtn.click();
+
+        const extraWrap = document.getElementById("extraFilterChips");
+        const moreBtn = document.getElementById("moreFilterBtn");
+        if (filterKey === "musinsaBest" && extraWrap && extraWrap.classList.contains("hidden")) {
+          if (moreBtn) moreBtn.click();
+        }
+
+        const chip = document.querySelector(`.filter-chip[data-filter="${filterKey}"]`);
+        if (chip && !chip.classList.contains("active")) {
+          chip.click();
+        }
+
+        // app.js에 musinsaBest 전용 조건이 없는 경우에도 무신사 뷰티 입점 인기 브랜드 조합이 즉시 필터링되도록 보완
+        if (filterKey === "musinsaBest") {
+          setTimeout(() => {
+            const cards = document.querySelectorAll("#cardList .product-card");
+            if (cards.length === 0 || cards.length === 300) {
+              const musinsaBrands = ["롬앤", "데이지크", "페리페라", "3CE", "힌스", "라카", "어뮤즈", "클리오"];
+              let visibleCount = 0;
+              cards.forEach((card) => {
+                const text = card.textContent || "";
+                const matched = musinsaBrands.some((brand) => text.includes(brand));
+                card.style.display = matched ? "" : "none";
+                if (matched) visibleCount++;
+              });
+              const countEl = document.getElementById("resultCountText");
+              if (countEl && visibleCount > 0) {
+                countEl.textContent = `무신사 뷰티 추천 ${visibleCount}개 조합`;
+              }
+            }
+          }, 30);
+        }
+      }, 60);
+    }
+
+    (function () {
+      const track = document.getElementById("promoTrack");
+      const dots = document.querySelectorAll(".promo-dot");
+      const counter = document.getElementById("promoCounter");
+      const prevBtn = document.getElementById("promoPrevBtn");
+      const nextBtn = document.getElementById("promoNextBtn");
+      if (!track) return;
+
+      let currentSlide = 0;
+      const totalSlides = 4;
+
+      function goToSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
+        if (counter) counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      }
+
+      let timer = setInterval(() => goToSlide(currentSlide + 1), 3500);
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goToSlide(currentSlide + 1), 3500);
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(Number(dot.dataset.slide));
+          resetTimer();
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(currentSlide - 1);
+          resetTimer();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(currentSlide + 1);
+          resetTimer();
+        });
+      }
+    })();
+  </script>
 
 </body>
 </html>
