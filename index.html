@@ -4,15 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Palette - 퍼스널 컬러 메이크업 조합 탐색</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
 
-  <!-- App Container -->
   <div id="app">
 
-    <!-- Header -->
     <header class="header">
       <div class="header-inner">
         <div class="logo-wrap" id="logoBtn">
@@ -23,18 +21,13 @@
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="content">
 
-      <!-- =====================================
-1. 팔레트 홈 탭
-           ===================================== -->
+      <!-- 1. 팔레트 홈 탭 -->
       <section class="personal-color-section" id="personalColorSection">
 
-        <!-- 1) 제일 위: 자동 전환 이벤트·제휴 광고 슬라이드 배너 -->
         <div class="promo-carousel" id="promoCarousel" aria-label="프로모션 및 이벤트 배너">
           <div class="promo-track" id="promoTrack">
-            <!-- 슬라이드 1: 겨울 시즌 추천 -->
             <div class="promo-slide slide-winter" onclick="switchTab('rank'); setTimeout(() => { const btn = document.querySelector('.rank-tab-btn[data-rank-season=&quot;겨울&quot;]'); if(btn) btn.click(); }, 50);">
               <div class="promo-content">
                 <span class="promo-pill">❄️ WINTER SEASON PICK</span>
@@ -44,31 +37,24 @@
               <div class="promo-icon-badge" aria-hidden="true">❄️</div>
             </div>
 
-            <!-- 슬라이드 2: 올리브영 세일 배너 (화이트 & 그린 톤 + 올리브영 로고) -->
             <div class="promo-slide slide-olive" onclick="goFilteredList('oliveBest')">
               <div class="promo-content">
                 <span class="promo-pill">OLIVE YOUNG × Palette FESTA</span>
                 <h3 class="promo-title">올영 세일 기간! 추천 3종 세트 최대 35%</h3>
                 <p class="promo-sub">올리브영 베스트 인기 조합 리스트 바로 보기 →</p>
               </div>
-              <div class="promo-logo-box logo-box-white">
-                <img src="./images/olive.png" alt="올리브영 로고" class="promo-brand-img" />
-              </div>
+              <img src="./images/olive.png" alt="올리브영 로고" class="promo-brand-img-raw" />
             </div>
 
-            <!-- 슬라이드 3: 무신사 뷰티 할인 배너 (블랙 & 화이트 톤 + 무신사 뷰티 로고) -->
             <div class="promo-slide slide-musinsa" onclick="goFilteredList('musinsaBest')">
               <div class="promo-content">
                 <span class="promo-pill">MUSINSA BEAUTY WEEK</span>
                 <h3 class="promo-title">무신사 뷰티 할인 기간! 인기 제품 보러가기</h3>
                 <p class="promo-sub">무신사 뷰티 베스트 조합 리스트 바로 보기 →</p>
               </div>
-              <div class="promo-logo-box logo-box-black">
-                <img src="./images/musinsa.png" alt="무신사 뷰티 로고" class="promo-brand-img" />
-              </div>
+              <img src="./images/musinsa.png" alt="무신사 뷰티 로고" class="promo-brand-img-raw" />
             </div>
 
-            <!-- 슬라이드 4: Palette PRO 유료 구독 광고 (커스텀 모달 오픈) -->
             <div class="promo-slide slide-pro" onclick="openProModal()">
               <div class="promo-content">
                 <span class="promo-pill">💎 PALETTE PRO 멤버십</span>
@@ -79,7 +65,6 @@
             </div>
           </div>
 
-          <!-- 슬라이드 좌우 컨트롤 & 인디케이터 -->
           <div class="promo-controls">
             <div class="promo-dots" id="promoDots">
               <button type="button" class="promo-dot active" data-slide="0" aria-label="1번 배너"></button>
@@ -95,19 +80,15 @@
           </div>
         </div>
 
-        <!-- 2) 아틀리에 메인 로고 배너 -->
         <div class="hero-banner">
           <div class="hero-text-col">
             <span class="hero-tag">12-TONE MAKEUP ATELIER</span>
             <h2 class="hero-title">나만의 컬러 팔레트를<br>꾹 눌러 조합 완성!</h2>
             <p class="hero-desc">팔레트 팬을 터치해 3종 풀세트를 확인하세요</p>
           </div>
-          <div class="hero-3d-wrap">
-            <img src="./images/logo.png" alt="Palette 로고" class="hero-logo-img" />
-          </div>
+          <img src="./images/logo.png" alt="Palette 로고" class="hero-logo-raw" />
         </div>
 
-        <!-- 3) 베이지 팔레트 판 -->
         <div class="palette-board">
           <div class="palette-board-top">
             <div>
@@ -117,7 +98,6 @@
             <div class="palette-thumb-hole" title="Artist Palette"></div>
           </div>
 
-          <!-- 1단계: 4계절 물감 칸 -->
           <div class="season-group" id="seasonGroup">
             <button type="button" class="season-btn" data-season="봄">
               <span class="paint-blob paint-spring"></span>
@@ -141,65 +121,79 @@
             </button>
           </div>
 
-          <!-- 2단계: 세부 3톤 섀도우 팬 칸 -->
           <div id="subtoneWrapper" class="hidden">
-            <div class="subtone-title">STEP 2. 세부 톤 팬 선택 (터치 시 리스트 이동)</div>
+            <div class="subtone-title">STEP 2. 세부 톤 팬 선택 (터치 시 팔레트 이동)</div>
             <div class="subtone-group" id="subtoneGroup"></div>
           </div>
         </div>
 
-        <!-- 4) 홈 하단 아틀리에 큐레이션 2열 카드 (TOP 4 + 12색 톤 가이드) -->
         <div class="home-showcase">
           <div class="showcase-header">
             <span class="showcase-title">PALETTE CURATION</span>
             <span class="showcase-sub">원하는 메뉴를 눌러 바로 이동</span>
           </div>
 
-          <div class="home-grid-2">
-            <!-- 왼쪽: 4계절 1등 TOP 4 -->
-            <button type="button" class="home-feature-card" onclick="switchTab('top4')">
-              <div class="feature-illust-box illust-peach">
-                <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
-                  <rect x="12" y="44" width="16" height="20" rx="3" fill="#e2cbb0"/>
-                  <rect x="31" y="34" width="18" height="30" rx="3" fill="#d99b52"/>
-                  <rect x="52" y="48" width="16" height="16" rx="3" fill="#cfa582"/>
-                  <path d="M32 27 L35 19 L40 24 L45 19 L48 27 Z" fill="#f4b942" stroke="#b87314" stroke-width="1.2"/>
-                  <text x="40" y="53" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
-                </svg>
+          <div class="home-stack-2">
+            <!-- 1단: 4계절 1등 TOP 4 -->
+            <button type="button" class="home-wide-card" onclick="switchTab('top4')">
+              <div class="wide-card-head">
+                <div class="wide-card-title-group">
+                  <span class="feature-badge">SEASON TOP 4</span>
+                  <h4>4계절 1등 TOP 4</h4>
+                </div>
+                <span class="wide-card-arrow">전체 보기 →</span>
               </div>
-              <div class="feature-card-body">
-                <span class="feature-badge">SEASON TOP 4</span>
-                <h4>4계절 1등 TOP 4</h4>
-                <p>봄·여름·가을·겨울 1위</p>
+              <div class="top4-mini-preview" id="homeTop4Preview">
+                <div class="mini-season-box">
+                  <span class="mini-season-tag spring">🌸 봄 1위</span>
+                  <img src="./images/spring_lip.png" alt="봄 1위 대표 발색" class="mini-season-img" />
+                  <span class="mini-season-tone">봄 트루</span>
+                </div>
+                <div class="mini-season-box">
+                  <span class="mini-season-tag summer">💧 여름 1위</span>
+                  <img src="./images/summer_lip.png" alt="여름 1위 대표 발색" class="mini-season-img" />
+                  <span class="mini-season-tone">여름 라이트</span>
+                </div>
+                <div class="mini-season-box">
+                  <span class="mini-season-tag autumn">🍂 가을 1위</span>
+                  <img src="./images/autumn_lip.png" alt="가을 1위 대표 발색" class="mini-season-img" />
+                  <span class="mini-season-tone">가을 딥</span>
+                </div>
+                <div class="mini-season-box">
+                  <span class="mini-season-tag winter">❄️ 겨울 1위</span>
+                  <img src="./images/winter_lip.png" alt="겨울 1위 대표 발색" class="mini-season-img" />
+                  <span class="mini-season-tone">겨울 트루</span>
+                </div>
               </div>
             </button>
 
-            <!-- 오른쪽: 12색 톤 가이드 -->
-            <button type="button" class="home-feature-card" onclick="switchTab('guide')">
-              <div class="feature-illust-box illust-latte">
-                <svg viewBox="0 0 80 80" width="60" height="60" aria-hidden="true">
-                  <rect x="16" y="20" width="48" height="40" rx="9" fill="#d7b89c" stroke="#a68160" stroke-width="2"/>
-                  <circle cx="28" cy="33" r="5.5" fill="#ffb5a7"/>
-                  <circle cx="40" cy="33" r="5.5" fill="#f28482"/>
-                  <circle cx="52" cy="33" r="5.5" fill="#cdb4db"/>
-                  <circle cx="28" cy="47" r="5.5" fill="#e29578"/>
-                  <circle cx="40" cy="47" r="5.5" fill="#b56576"/>
-                  <circle cx="52" cy="47" r="5.5" fill="#6d597a"/>
-                </svg>
+            <!-- 2단: 12색 톤 가이드 -->
+            <div class="home-wide-card guide-wide-card" onclick="switchTab('guide')" role="button" tabindex="0">
+              <div class="guide-wide-left">
+                <div class="feature-illust-box illust-latte-mini">
+                  <svg viewBox="0 0 80 80" width="44" height="44" aria-hidden="true">
+                    <rect x="14" y="18" width="52" height="44" rx="10" fill="#d7b89c" stroke="#a68160" stroke-width="2.5"/>
+                    <circle cx="28" cy="33" r="6" fill="#ffb5a7"/>
+                    <circle cx="40" cy="33" r="6" fill="#f28482"/>
+                    <circle cx="52" cy="33" r="6" fill="#cdb4db"/>
+                    <circle cx="28" cy="47" r="6" fill="#e29578"/>
+                    <circle cx="40" cy="47" r="6" fill="#b56576"/>
+                    <circle cx="52" cy="47" r="6" fill="#6d597a"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="feature-badge">12-TONE DICTIONARY</span>
+                  <h4>12색 톤 가이드</h4>
+                  <p>봄·여름·가을·겨울 12가지 세부 톤 특징 한눈에 보기</p>
+                </div>
               </div>
-              <div class="feature-card-body">
-                <span class="feature-badge">12-TONE</span>
-                <h4>12색 톤 가이드</h4>
-                <p>톤별 특징 한눈에 보기</p>
-              </div>
-            </button>
+              <span class="home-wide-link">가이드 →</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- =====================================
-           1-2. 4계절 1등 TOP 4 전용 화면
-           ===================================== -->
+      <!-- 1-2. 4계절 1등 TOP 4 전용 화면 -->
       <section class="top4-section hidden" id="top4Section">
         <div class="guide-top-bar">
           <button type="button" class="guide-back-btn" onclick="switchTab('home')">← 홈으로</button>
@@ -220,9 +214,7 @@
         </div>
       </section>
 
-      <!-- =====================================
-           1-3. 12색 톤 가이드 전용 화면
-           ===================================== -->
+      <!-- 1-3. 12색 톤 가이드 전용 화면 -->
       <section class="guide-section hidden" id="guideSection">
         <div class="guide-top-bar">
           <button type="button" class="guide-back-btn" onclick="switchTab('home')">← 홈으로</button>
@@ -237,49 +229,11 @@
         <div id="toneGuideContainer" class="guide-container"></div>
       </section>
 
-      <!-- =====================================
-2. 검색 탭
-           ===================================== -->
-      <section class="search-tab-section hidden" id="searchTabSection">
-        <div class="explore-header">
-          <span class="explore-sub">QUICK SEARCH</span>
-          <h2 class="explore-title">브랜드·제품·톤으로 바로 검색</h2>
-        </div>
-
-        <div class="search-row">
-          <input
-            type="text"
-            id="quickSearchInput"
-            class="search-input"
-            placeholder="예: 롬앤, 틴트, 블러셔, 봄 라이트..."
-          />
-          <button type="button" id="quickSearchClearBtn" class="reset-btn" title="검색어 초기화">↻</button>
-        </div>
-
-        <div class="quick-tags-wrap" id="quickTagsWrap">
-          <button type="button" class="quick-tag-chip" data-q="롬앤">#롬앤</button>
-          <button type="button" class="quick-tag-chip" data-q="클리오">#클리오</button>
-          <button type="button" class="quick-tag-chip" data-q="페리페라">#페리페라</button>
-          <button type="button" class="quick-tag-chip" data-q="데이지크">#데이지크</button>
-          <button type="button" class="quick-tag-chip" data-q="틴트">#틴트</button>
-          <button type="button" class="quick-tag-chip" data-q="팔레트">#팔레트</button>
-          <button type="button" class="quick-tag-chip" data-q="치크">#치크·블러셔</button>
-        </div>
-
-        <div class="result-bar">
-          <span class="result-count" id="quickSearchCountText">전체 300개 조합</span>
-        </div>
-
-        <div class="card-list" id="quickSearchCardList"></div>
-      </section>
-
-      <!-- =====================================
-3. 리스트 탭
-           ===================================== -->
+      <!-- 2. 팔레트 (통합 탐색 · 검색 · 필터 · 정렬) 탭 -->
       <section class="result-section hidden" id="resultSection">
         <div class="explore-header">
-          <span class="explore-sub">PALETTE LIST</span>
-          <h2 class="explore-title">메이크업 조합 리스트</h2>
+          <span class="explore-sub">PALETTE EXPLORE</span>
+          <h2 class="explore-title">메이크업 조합 팔레트</h2>
         </div>
 
         <div class="search-row">
@@ -302,7 +256,7 @@
             type="text"
             id="searchInput"
             class="search-input"
-            placeholder="브랜드 또는 종류 검색"
+            placeholder="브랜드·제품·톤 검색 (예: 봄웜, 롬앤)"
           />
         </div>
 
@@ -351,9 +305,7 @@
         <div class="card-list" id="cardList"></div>
       </section>
 
-      <!-- =====================================
-4. 인기 랭킹 탭 (전체 랭킹 다수 노출)
-           ===================================== -->
+      <!-- 3. 인기 랭킹 탭 -->
       <section class="rank-section hidden" id="rankSection">
         <div class="rank-hero-card">
           <div class="rank-hero-text">
@@ -372,7 +324,6 @@
           </div>
         </div>
 
-        <!-- 전체 / 계절별 랭킹 필터 탭 -->
         <div class="rank-season-tabs" id="rankSeasonTabs">
           <button type="button" class="rank-tab-btn active" data-rank-season="ALL">🏆 전체 TOP 30</button>
           <button type="button" class="rank-tab-btn" data-rank-season="봄">🌸 봄웜 랭킹</button>
@@ -381,33 +332,49 @@
           <button type="button" class="rank-tab-btn" data-rank-season="겨울">❄️ 겨울쿨 랭킹</button>
         </div>
 
-        <!-- 전체 랭킹 리스트 -->
         <div class="card-list" id="rankCardList"></div>
       </section>
 
-      <!-- =====================================
-5. 마이 파우치 탭
-           ===================================== -->
+      <!-- 4. 마이 파우치 탭 -->
       <section class="pouch-section hidden" id="pouchSection">
         <div class="explore-header">
-          <span class="explore-sub">MY POUCH</span>
+          <span class="explore-sub">MY POUCH · PERSONALIZATION</span>
           <h2 class="explore-title">마이 파우치</h2>
         </div>
 
         <div class="pouch-auth-box" id="pouchAuthBox"></div>
 
-        <div class="search-row">
+        <!-- 4개 서브탭: 화장품 / 세트 / 최근 본 / 비교함 -->
+        <div class="pouch-subtabs" id="pouchSubTabs">
+          <button type="button" class="pouch-subtab-btn active" data-pouch-tab="items" id="pouchTabItems">
+            💄 화장품 (0)
+          </button>
+          <button type="button" class="pouch-subtab-btn" data-pouch-tab="sets" id="pouchTabSets">
+            🎁 세트 (0)
+          </button>
+          <button type="button" class="pouch-subtab-btn" data-pouch-tab="recent" id="pouchTabRecent">
+            🕒 최근 본 (0)
+          </button>
+          <button type="button" class="pouch-subtab-btn" data-pouch-tab="compare" id="pouchTabCompare">
+            ⚖️ 비교 (0/3)
+          </button>
+        </div>
+
+        <div class="search-row" id="pouchSearchRow">
           <input
             type="text"
             id="pouchSearchInput"
             class="search-input"
-            placeholder="찜한 조합 · 브랜드 · 톤 검색"
+            placeholder="찜한 화장품 · 세트 · 톤 검색"
           />
           <button type="button" id="pouchSearchClearBtn" class="reset-btn" title="검색어 지우기">↻</button>
         </div>
 
         <div class="result-bar">
           <span class="result-count" id="pouchCountText">총 0개 저장됨</span>
+          <button type="button" class="pouch-reset-data-btn" id="resetCurrentTabBtn" onclick="openTabResetModal()">
+            🗑️ 현재 탭 기록 비우기
+          </button>
         </div>
 
         <div class="card-list" id="pouchCardList"></div>
@@ -415,7 +382,28 @@
 
     </main>
 
-    <!-- 앱 내 커스텀 Palette PRO 구독 모달창 -->
+    <!-- 조합 상세보기 & 한줄평 모달 -->
+    <div class="detail-modal-backdrop hidden" id="detailModalBackdrop" onclick="closeDetailModal()">
+      <div class="detail-modal-card" id="detailModalContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- 파우치 탭별 개별 초기화 확인 모달 -->
+    <div class="pro-modal-backdrop hidden" id="tabResetModalBackdrop" onclick="closeTabResetModal()">
+      <div class="pro-modal-card" onclick="event.stopPropagation()">
+        <div class="pro-modal-top">
+          <span class="pro-modal-badge">🗑️ 탭별 기록 초기화</span>
+          <button type="button" class="pro-modal-close" onclick="closeTabResetModal()" aria-label="닫기">✕</button>
+        </div>
+        <h3 class="pro-modal-title" id="tabResetModalTitle">현재 탭의 기록을 비울까요?</h3>
+        <p class="pro-modal-desc" id="tabResetModalDesc">선택한 탭의 저장 내역만 삭제되며, 다른 탭의 기록과 로그인 상태는 그대로 유지됩니다.</p>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <button type="button" class="guide-back-btn" style="flex:1; padding:11px;" onclick="closeTabResetModal()">취소</button>
+          <button type="button" class="pro-modal-cta" style="flex:1; margin-top:0; background:#c84b18;" onclick="confirmResetCurrentPouchTab()">비우기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Palette PRO 구독 모달창 -->
     <div class="pro-modal-backdrop hidden" id="proModalBackdrop" onclick="closeProModal()">
       <div class="pro-modal-card" onclick="event.stopPropagation()">
         <div class="pro-modal-top">
@@ -435,23 +423,22 @@
       </div>
     </div>
 
-    <!-- 하단 고정 5탭 네비게이션: 인기 랭킹 \ 검색 \ 팔레트 홈 \ 리스트 \ 마이 파우치 -->
+    <!-- 하단 피드백 토스트 알림 -->
+    <div class="toast-banner hidden" id="toastBanner" role="status" aria-live="polite"></div>
+
+    <!-- 하단 고정 4탭 네비게이션 -->
     <nav class="bottom-nav">
+      <button type="button" class="bottom-nav-btn active" id="bNavHome">
+        <span class="b-icon">💄</span>
+        <span>홈</span>
+      </button>
       <button type="button" class="bottom-nav-btn" id="bNavRank">
         <span class="b-icon">👑</span>
         <span>인기 랭킹</span>
       </button>
-      <button type="button" class="bottom-nav-btn" id="bNavSearch">
-        <span class="b-icon">🔍</span>
-        <span>검색</span>
-      </button>
-      <button type="button" class="bottom-nav-btn active" id="bNavHome">
-        <span class="b-icon">🎨</span>
-        <span>팔레트 홈</span>
-      </button>
       <button type="button" class="bottom-nav-btn" id="bNavList">
-        <span class="b-icon">💄</span>
-        <span>리스트</span>
+        <span class="b-icon">🎨</span>
+        <span>팔레트</span>
       </button>
       <button type="button" class="bottom-nav-btn" id="bNavPouch">
         <span class="b-icon">👝</span>
@@ -462,7 +449,6 @@
 
   </div>
 
-  <!-- 프로모션 슬라이드 배너, 필터 이동 & PRO 모달 스크립트 -->
   <script>
     function openProModal() {
       const modal = document.getElementById("proModalBackdrop");
@@ -474,7 +460,6 @@
       if (modal) modal.classList.add("hidden");
     }
 
-    // 올리브영 / 무신사 뷰티 배너 클릭 시 리스트 탭으로 이동 후 해당 필터 자동 활성화
     function goFilteredList(filterKey) {
       if (typeof switchTab === "function") switchTab("list");
       setTimeout(() => {
@@ -490,27 +475,6 @@
         const chip = document.querySelector(`.filter-chip[data-filter="${filterKey}"]`);
         if (chip && !chip.classList.contains("active")) {
           chip.click();
-        }
-
-        // app.js에 musinsaBest 전용 조건이 없는 경우에도 무신사 뷰티 입점 인기 브랜드 조합이 즉시 필터링되도록 보완
-        if (filterKey === "musinsaBest") {
-          setTimeout(() => {
-            const cards = document.querySelectorAll("#cardList .product-card");
-            if (cards.length === 0 || cards.length === 300) {
-              const musinsaBrands = ["롬앤", "데이지크", "페리페라", "3CE", "힌스", "라카", "어뮤즈", "클리오"];
-              let visibleCount = 0;
-              cards.forEach((card) => {
-                const text = card.textContent || "";
-                const matched = musinsaBrands.some((brand) => text.includes(brand));
-                card.style.display = matched ? "" : "none";
-                if (matched) visibleCount++;
-              });
-              const countEl = document.getElementById("resultCountText");
-              if (countEl && visibleCount > 0) {
-                countEl.textContent = `무신사 뷰티 추천 ${visibleCount}개 조합`;
-              }
-            }
-          }, 30);
         }
       }, 60);
     }
