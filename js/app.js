@@ -206,7 +206,8 @@ function writeStorage(key, value) {
   }
 }
 
-const GOOGLE_SHEET_MEMO_URL = "";
+// 심화 트랙: 구글 시트 Apps Script 웹 앱 URL 연결
+const GOOGLE_SHEET_MEMO_URL = "https://script.google.com/macros/s/AKfycbzQUtFaYpfMfDx_syjQ7qUJdSG95OBVpQ8qSNAHFX0QtmZLKRBrVhLbrwcu2aU38XBu/exec";
 
 let allProducts = [];
 let currentDetailId = null;
@@ -1552,7 +1553,7 @@ function renderDetailModal(itemId, shouldFetchMemos = true) {
       <div class="detail-sec-head">
         <span>💬 조합 한줄평</span>
         <span class="memo-source-badge" id="memoSourceBadge">
-          ${GOOGLE_SHEET_MEMO_URL ? "구글 시트 연동" : "브라우저 임시 저장 [대체]"}
+          ${GOOGLE_SHEET_MEMO_URL ? "방문자 한줄평 · 구글 시트" : "브라우저 임시 저장 [대체]"}
         </span>
       </div>
       <form class="memo-form" onsubmit="submitCombinationMemo(event, '${item._id}')">
@@ -1580,7 +1581,7 @@ function renderDetailModal(itemId, shouldFetchMemos = true) {
   if (shouldFetchMemos) {
     loadCombinationMemos(item._id);
   } else {
-    renderMemoListUI(localMemosMap[item._id] || [], false);
+    renderMemoListUI(localMemosMap[item._id] || []);
   }
 }
 
@@ -1591,16 +1592,24 @@ function loadCombinationMemos(itemId) {
 
   const fallbackMemos = localMemosMap[itemId] || [];
 
-  if (!GOOGLE_SHEET_MEMO_URL || !navigator.onLine) {
-    if (badgeEl) {
-      badgeEl.textContent = !navigator.onLine
-        ? "오프라인 · 로컬 임시 저장 [대체]"
-        : "미연결 · 브라우저 임시 저장 [대체]";
-    }
-    renderMemoListUI(fallbackMemos, false);
+  if (!GOOGLE_SHEET_MEMO_URL) {
+    if (badgeEl) badgeEl.textContent = "미연결 · 브라우저 임시 저장 [대체]";
+    renderMemoListUI(fallbackMemos);
     return;
   }
 
+  if (!navigator.onLine) {
+    if (badgeEl) badgeEl.textContent = "방문자 한줄평 · 구글 시트 [오프라인 대체]";
+    listEl.innerHTML = `
+      <div class="memo-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span class="muted-small">한줄평을 불러오지 못했습니다. (오프라인 상태)</span>
+        <button type="button" class="guide-go-btn" onclick="loadCombinationMemos('${itemId}')">다시 시도</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (badgeEl) badgeEl.textContent = "방문자 한줄평 · 구글 시트";
   listEl.innerHTML = `<p class="muted-small">한줄평을 불러오는 중...</p>`;
 
   fetch(`${GOOGLE_SHEET_MEMO_URL}?placeId=${encodeURIComponent(itemId)}`)
@@ -1610,13 +1619,18 @@ function loadCombinationMemos(itemId) {
     })
     .then((data) => {
       const remoteItems = Array.isArray(data.items) ? data.items : [];
-      if (badgeEl) badgeEl.textContent = "구글 시트 실시간 연동 [API]";
-      renderMemoListUI([...remoteItems, ...fallbackMemos], true);
+      if (badgeEl) badgeEl.textContent = "방문자 한줄평 · 구글 시트 [실시간]";
+      renderMemoListUI(remoteItems);
     })
     .catch((err) => {
       console.warn("[심화 DB 대체 전환] 한줄평 조회 실패, 기본 상세 및 로컬 데이터 유지", err);
-      if (badgeEl) badgeEl.textContent = "연결 실패 · 로컬 임시 저장 [대체]";
-      renderMemoListUI(fallbackMemos, false);
+      if (badgeEl) badgeEl.textContent = "방문자 한줄평 · 구글 시트 [연결 실패]";
+      listEl.innerHTML = `
+        <div class="memo-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="muted-small">한줄평을 불러오지 못했습니다.</span>
+          <button type="button" class="guide-go-btn" onclick="loadCombinationMemos('${itemId}')">다시 시도</button>
+        </div>
+      `;
     });
 }
 
@@ -1682,22 +1696,23 @@ function submitCombinationMemo(event, itemId) {
       body: JSON.stringify({ type: "memo", ...newMemo })
     })
       .then((r) => r.json())
-      .then(() => {
+      .then((res) => {
+        if (!res.ok) throw new Error(res.error || "등록 실패");
         showToast("구글 시트에 한줄평이 등록되었습니다!");
         textInput.value = "";
         loadCombinationMemos(itemId);
       })
       .catch(() => {
-        showToast("서버 연결 지연으로 브라우저에 임시 저장했습니다 [대체]");
-        textInput.value = "";
-        renderMemoListUI(localMemosMap[itemId], false);
+        showToast("등록하지 못했습니다. 잠시 후 다시 시도해 주세요.");
       })
       .finally(() => {
         if (submitBtn) submitBtn.disabled = false;
       });
+  } else if (!navigator.onLine) {
+    showToast("오프라인 상태에서는 한줄평을 등록할 수 없습니다.");
   } else {
     textInput.value = "";
-    renderMemoListUI(localMemosMap[itemId], false);
+    renderMemoListUI(localMemosMap[itemId]);
     showToast("한줄평이 등록되었습니다!");
   }
 }
